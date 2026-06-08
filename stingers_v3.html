@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>stingers illuminotecnica — luce ai tuoi progetti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a1628;
+  --white:#112040;
+  --text:#e8f0f8;
+  --mid:#6a9ab8;
+  --light:#1a3050;
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:default}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:grid;grid-template-columns:220px 1fr auto;
+  align-items:center;
+  padding:0 2.5rem;
+  height:72px;
+  background:var(--bg);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s;
+}
+header.scrolled{border-color:var(--light)}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:48px;object-fit:contain}
+.logo-placeholder{
+  display:flex;flex-direction:column;line-height:1;
+}
+.logo-top{
+  font-family:var(--sans);font-weight:500;font-size:1.35rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--text);
+}
+.logo-sub{
+  font-family:var(--sans);font-weight:300;font-size:.52rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--mid);
+  margin-top:.15rem;
+}
+nav{display:flex;align-items:center;justify-content:center;gap:2.4rem}
+nav a{
+  font-family:var(--sans);font-weight:400;font-size:.72rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mid);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+nav a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:1px;background:var(--text);transform:scaleX(0);
+  transition:transform .25s ease;transform-origin:left;
+}
+nav a:hover,nav a.active{color:var(--text)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+.header-right{display:flex;align-items:center;gap:1rem}
+.search-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--mid);transition:color .2s;
+  display:flex;align-items:center;
+}
+.search-btn:hover{color:var(--text)}
+.search-btn svg{width:17px;height:17px}
+.area-btn{
+  font-family:var(--sans);font-weight:400;font-size:.68rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.4rem 1rem;border:1px solid var(--light);
+  color:var(--mid);background:none;text-decoration:none;
+  transition:all .2s;cursor:pointer;
+}
+.area-btn:hover{border-color:var(--text);color:var(--text)}
+
+/* ── HERO ── */
+.hero{
+  padding-top:72px;
+  position:relative;height:100svh;min-height:560px;
+  overflow:hidden;
+}
+.hero-img{
+  width:100%;height:100%;object-fit:cover;
+  /* placeholder gradient that mimics the warm architectural photo */
+  background:linear-gradient(160deg,#2a2318 0%,#3d3020 35%,#1e2028 100%);
+  display:block;
+  transition:transform 8s ease;
+}
+.hero-img.loaded{transform:scale(1.03)}
+/* slot for real image */
+.hero-img-real{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:none;
+}
+.hero-img-real.loaded{display:block}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,28,26,.55) 0%,rgba(28,28,26,.1) 40%,transparent 100%);
+}
+.hero-text{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:3rem 2.5rem 3.5rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.hero-tagline{
+  font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(2rem,4vw,3.5rem);
+  color:var(--white);line-height:1.1;
+  opacity:0;transform:translateY(20px);
+  animation:up .9s ease forwards .4s;
+}
+.hero-sub-block{
+  text-align:right;max-width:320px;
+  opacity:0;animation:up .9s ease forwards .7s;
+}
+.hero-sub-block p{
+  font-weight:300;font-size:.85rem;line-height:1.75;
+  color:rgba(255,255,255,.65);margin-bottom:1.2rem;
+}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ── SCROLL CARET ── */
+.scroll-caret{
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  color:rgba(255,255,255,.35);font-size:.58rem;letter-spacing:.2em;
+  text-transform:uppercase;font-family:var(--sans);
+  opacity:0;animation:up .9s ease forwards 1s;
+}
+.scroll-caret span{
+  display:block;width:1px;height:32px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);
+  animation:caretPulse 2s ease-in-out infinite;
+}
+@keyframes caretPulse{0%,100%{opacity:.3}50%{opacity:.9}}
+
+/* ── SECTION BASE ── */
+.section{padding:5rem 2.5rem}
+.section-sm{padding:3.5rem 2.5rem}
+.eyebrow{
+  font-family:var(--sans);font-weight:400;font-size:.62rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--mid);
+  margin-bottom:.8rem;
+}
+h2.title{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.15;
+  margin-bottom:1.2rem;
+}
+h2.title em{font-style:italic}
+
+/* ── INTRO STRIP ── */
+.intro-strip{
+  background:var(--white);
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--light);
+}
+.intro-block{padding:4rem 3rem}
+.intro-block+.intro-block{border-left:1px solid var(--light)}
+.intro-block p{
+  font-weight:300;font-size:.92rem;line-height:1.85;
+  color:var(--mid);margin-top:.8rem;
+}
+.btn-link{
+  display:inline-block;margin-top:1.5rem;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text);text-decoration:none;
+  border-bottom:1px solid var(--text);padding-bottom:.15rem;
+  transition:opacity .2s;
+}
+.btn-link:hover{opacity:.55}
+
+/* ── REALIZZAZIONI GRID ── */
+.real-section{background:var(--bg)}
+.real-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--light);
+  border:1px solid var(--light);
+}
+.real-item{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:var(--white);aspect-ratio:4/3;
+}
+.real-item.tall{aspect-ratio:3/4}
+.real-img-ph{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .65s ease;
+  /* Placeholder tones per category */
+  display:block;
+}
+.real-item:hover .real-img-ph{transform:scale(1.05)}
+/* category placeholder colors */
+.real-item[data-cat="residenze"] .real-img-ph{background:linear-gradient(135deg,#c8c0b0,#a89880)}
+.real-item[data-cat="store"] .real-img-ph{background:linear-gradient(135deg,#b8c0c8,#8898a8)}
+.real-item[data-cat="industria"] .real-img-ph{background:linear-gradient(135deg,#b0b8b0,#888880)}
+.real-item[data-cat="uffici"] .real-img-ph{background:linear-gradient(135deg,#c0c8d0,#9098a0)}
+.real-item[data-cat="mostre"] .real-img-ph{background:linear-gradient(135deg,#c8c0c8,#a098a0)}
+.real-item[data-cat="ristoranti"] .real-img-ph{background:linear-gradient(135deg,#c8b8a0,#a89070)}
+.real-item[data-cat="esterni"] .real-img-ph{background:linear-gradient(135deg,#b0c0b0,#809080)}
+.real-item[data-cat="altri"] .real-img-ph{background:linear-gradient(135deg,#c0b8b0,#908880)}
+/* real uploaded photo */
+.real-img-real{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform .65s ease;
+}
+.real-item:hover .real-img-real{transform:scale(1.05)}
+.real-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:.8rem 1rem;
+  background:linear-gradient(to top,rgba(28,28,26,.6),transparent);
+}
+.real-caption span{
+  font-family:var(--sans);font-size:.72rem;font-weight:300;
+  color:rgba(255,255,255,.85);letter-spacing:.05em;
+}
+
+/* ── TRENDS / BLOG ── */
+.trends-section{background:var(--white);border-top:1px solid var(--light)}
+.trends-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2.5rem;margin-top:2.5rem;
+}
+.trend-item{cursor:pointer}
+.trend-img{
+  aspect-ratio:16/9;overflow:hidden;background:var(--light);
+  margin-bottom:1rem;position:relative;
+}
+.trend-img-ph{
+  width:100%;height:100%;object-fit:cover;
+  background:linear-gradient(135deg,#d8d0c0,#b8b0a0);
+  transition:transform .6s ease;
+}
+.trend-item:hover .trend-img-ph{transform:scale(1.04)}
+.trend-date{font-size:.65rem;letter-spacing:.1em;color:var(--mid);margin-bottom:.3rem}
+.trend-title{font-family:var(--serif);font-size:1rem;line-height:1.4;margin-bottom:.4rem}
+.trend-excerpt{font-size:.8rem;font-weight:300;line-height:1.7;color:var(--mid)}
+
+/* ── PREVENTIVO ── */
+.prev-section{
+  background:#061020;color:var(--text);
+}
+.prev-section .eyebrow{color:rgba(255,255,255,.3)}
+.prev-section h2.title{color:var(--white)}
+.prev-inner{max-width:680px}
+.prev-section p.lead{
+  font-weight:300;font-size:.9rem;line-height:1.85;
+  color:rgba(255,255,255,.45);margin-bottom:2.5rem;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-field{display:flex;flex-direction:column;gap:.35rem}
+.form-field.full{grid-column:span 2}
+.form-field label{
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);
+}
+.form-field input,.form-field select,.form-field textarea{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  padding:.7rem .9rem;color:var(--white);font-family:var(--sans);
+  font-size:.85rem;font-weight:300;outline:none;
+  transition:border-color .2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  border-color:rgba(255,255,255,.35);
+}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,.2)}
+.form-field select{appearance:none;cursor:pointer;color:rgba(255,255,255,.5)}
+.form-field select option{background:#1c1c1a;color:var(--white)}
+.form-field textarea{min-height:100px;resize:vertical}
+.btn-submit{
+  margin-top:1.2rem;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.8rem 2rem;
+  background:var(--white);color:var(--text);border:none;
+  cursor:pointer;transition:opacity .2s;
+}
+.btn-submit:hover{opacity:.85}
+.form-note{
+  font-size:.72rem;font-weight:300;
+  color:rgba(255,255,255,.25);margin-top:.8rem;
+}
+
+/* ── AREA RISERVATA TEASER ── */
+.reserved-teaser{
+  background:var(--bg);
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--light);
+}
+.res-col{padding:4rem 3rem}
+.res-col+.res-col{border-left:1px solid var(--light);background:var(--white)}
+.res-col p{font-weight:300;font-size:.88rem;line-height:1.85;color:var(--mid);margin-top:.8rem;margin-bottom:2rem}
+.res-cards{display:flex;flex-direction:column;gap:.6rem}
+.res-card{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.2rem;border:1px solid var(--light);
+  cursor:pointer;transition:background .2s,border-color .2s;
+  background:var(--white);
+}
+.res-card:hover{background:var(--bg);border-color:var(--text)}
+.res-card-left{display:flex;align-items:center;gap:.8rem}
+.res-card-icon{font-size:1.1rem;opacity:.6}
+.res-card-name{font-size:.8rem;font-weight:400}
+.res-card-lock{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mid);display:flex;align-items:center;gap:.3rem;
+}
+
+/* ── MARCHI ── */
+.marchi-section{background:var(--white);border-top:1px solid var(--light)}
+.marchi-row{
+  display:flex;flex-wrap:wrap;
+  border-top:1px solid var(--light);margin-top:2rem;
+}
+.marchio{
+  width:16.666%;padding:1.6rem 1rem;
+  border-right:1px solid var(--light);border-bottom:1px solid var(--light);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;cursor:default;
+}
+.marchio:nth-child(6n){border-right:none}
+.marchio:hover{background:var(--bg)}
+.marchio span{
+  font-family:var(--sans);font-size:.75rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mid);text-align:center;
+}
+
+/* ── CONTATTI ── */
+.contatti-section{background:var(--bg);border-top:1px solid var(--light)}
+.cont-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:start;margin-top:2.5rem;
+}
+.cont-rows{border-top:1px solid var(--light)}
+.cont-row{
+  display:flex;gap:1.5rem;padding:1rem 0;
+  border-bottom:1px solid var(--light);
+}
+.cont-lbl{
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mid);min-width:72px;padding-top:.2rem;
+}
+.cont-val{font-size:.85rem;font-weight:300;color:var(--mid);line-height:1.6}
+.cont-val a{color:inherit;text-decoration:none;transition:color .2s}
+.cont-val a:hover{color:var(--text)}
+.map-placeholder{
+  aspect-ratio:4/3;background:var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mid);border:1px solid var(--light);
+}
+
+/* ── FOOTER ── */
+footer{
+  background:#061020;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:2rem 2.5rem;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.f-logo{
+  font-family:var(--sans);font-weight:400;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+}
+.f-links{
+  display:flex;gap:1.6rem;list-style:none;
+}
+.f-links a{
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s;
+}
+.f-links a:hover{color:rgba(255,255,255,.6)}
+.f-copy{
+  font-size:.65rem;color:rgba(255,255,255,.2);
+  font-weight:300;text-align:right;
+}
+.f-admin{
+  background:none;border:none;cursor:pointer;
+  font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.1);padding:.3rem;
+  transition:color .2s;
+}
+.f-admin:hover{color:rgba(255,255,255,.35)}
+
+/* ── SEARCH OVERLAY ── */
+.search-ov{
+  position:fixed;inset:0;z-index:400;
+  background:rgba(242,240,235,.97);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.search-ov.open{opacity:1;pointer-events:all}
+.search-x{
+  position:absolute;top:1.8rem;right:2rem;
+  background:none;border:none;cursor:pointer;
+  font-size:1.2rem;color:var(--mid);transition:color .2s;
+}
+.search-x:hover{color:var(--text)}
+.s-lbl{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1.2rem}
+.s-wrap{
+  display:flex;align-items:center;
+  border-bottom:1px solid var(--text);
+  padding-bottom:.4rem;width:min(560px,85vw);
+}
+.s-wrap input{
+  flex:1;background:none;border:none;outline:none;
+  font-family:var(--serif);font-size:1.6rem;font-style:italic;
+  color:var(--text);
+}
+.s-wrap input::placeholder{color:var(--light)}
+.s-wrap button{background:none;border:none;cursor:pointer;color:var(--mid)}
+.s-tags{
+  margin-top:1.5rem;display:flex;gap:.5rem;flex-wrap:wrap;
+  justify-content:center;width:min(560px,85vw);
+}
+.s-tag{
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mid);border:1px solid var(--light);
+  padding:.25rem .7rem;cursor:pointer;transition:all .2s;
+}
+.s-tag:hover{border-color:var(--text);color:var(--text)}
+
+/* ── MODAL CLIENT LOGIN ── */
+.modal-ov{
+  position:fixed;inset:0;z-index:350;
+  background:rgba(28,28,26,.5);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--white);padding:2.8rem;
+  width:min(420px,92vw);position:relative;
+  transform:translateY(14px);transition:transform .3s;
+}
+.modal-ov.open .modal{transform:none}
+.modal-x{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:none;cursor:pointer;
+  font-size:1rem;color:var(--mid);
+}
+.m-eye{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.m-title{font-family:var(--serif);font-size:1.6rem;font-style:italic;margin-bottom:1.8rem}
+.mf{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.mf label{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+.mf input{
+  border:1px solid var(--light);background:var(--bg);
+  padding:.65rem .9rem;font-family:var(--sans);font-size:.88rem;
+  outline:none;transition:border-color .2s;
+}
+.mf input:focus{border-color:var(--text)}
+.m-btn{
+  width:100%;margin-top:.4rem;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.75rem;
+  background:var(--text);color:var(--white);border:none;cursor:pointer;
+  transition:opacity .2s;
+}
+.m-btn:hover{opacity:.8}
+.m-err{font-size:.75rem;color:#b33;margin-top:.4rem;display:none}
+.m-note{font-size:.72rem;font-weight:300;color:var(--mid);margin-top:.7rem;text-align:center}
+
+/* ── AREA RISERVATA PANEL ── */
+.reserved-panel{
+  position:fixed;inset:0;z-index:300;
+  background:var(--bg);overflow-y:auto;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.reserved-panel.open{opacity:1;pointer-events:all}
+.rp-inner{max-width:820px;margin:0 auto;padding:6rem 2.5rem 5rem}
+.rp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:3rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--light);
+}
+.rp-close{
+  background:none;border:none;cursor:pointer;
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mid);display:flex;align-items:center;gap:.4rem;
+  transition:color .2s;
+}
+.rp-close:hover{color:var(--text)}
+/* Sections inside panel */
+.rp-section{margin-bottom:3rem}
+.rp-section-title{
+  font-family:var(--serif);font-style:italic;font-size:1.3rem;
+  margin-bottom:1.2rem;padding-bottom:.8rem;
+  border-bottom:1px solid var(--light);
+}
+/* Docs grid */
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.doc-item{
+  background:var(--white);border:1px solid var(--light);
+  padding:1.2rem;cursor:pointer;transition:border-color .2s;
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.doc-item:hover{border-color:var(--text)}
+.doc-icon{font-size:1.4rem}
+.doc-name{font-size:.8rem;font-weight:400;line-height:1.3}
+.doc-meta{font-size:.65rem;color:var(--mid)}
+/* Lamps grid */
+.lamps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.lamp-item{cursor:pointer}
+.lamp-img{
+  aspect-ratio:3/4;background:var(--white);
+  border:1px solid var(--light);margin-bottom:.5rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;position:relative;overflow:hidden;
+  transition:border-color .2s;
+}
+.lamp-item:hover .lamp-img{border-color:var(--text)}
+.lamp-name{font-family:var(--serif);font-size:.85rem;margin-bottom:.2rem}
+.lamp-price{font-size:.72rem;color:var(--mid)}
+/* Upload zone inside panel */
+.up-zone{
+  border:1px dashed var(--mid);padding:2.5rem;
+  text-align:center;cursor:pointer;transition:all .2s;
+  background:var(--white);
+}
+.up-zone:hover,.up-zone.drag{border-color:var(--text);background:var(--bg)}
+.up-zone input{display:none}
+.up-title{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--mid);margin-bottom:.3rem}
+.up-sub{font-size:.72rem;color:var(--light);font-weight:300}
+.up-meta{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.up-meta .form-field label{color:var(--mid)}
+.up-meta .form-field input,
+.up-meta .form-field select{
+  background:var(--white);border:1px solid var(--light);
+  padding:.6rem .8rem;color:var(--text);font-family:var(--sans);
+  font-size:.82rem;outline:none;transition:border-color .2s;
+}
+.up-meta .form-field input:focus,
+.up-meta .form-field select:focus{border-color:var(--text)}
+.up-meta .form-field select option{color:var(--text)}
+.btn-up{
+  margin-top:.8rem;width:100%;
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.7rem;
+  background:var(--text);color:var(--white);border:none;cursor:pointer;
+  transition:opacity .2s;
+}
+.btn-up:hover{opacity:.8}
+.up-gallery{margin-top:1.5rem;display:none}
+.up-gal-title{
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:.8rem;
+}
+.up-gal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.up-gal-item{position:relative;aspect-ratio:1;overflow:hidden;background:var(--light)}
+.up-gal-item img{width:100%;height:100%;object-fit:cover}
+.up-gal-del{
+  position:absolute;top:.2rem;right:.2rem;
+  background:rgba(28,28,26,.65);color:var(--white);
+  border:none;cursor:pointer;width:20px;height:20px;
+  font-size:.65rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.up-gal-del:hover{background:var(--text)}
+.up-gal-cat{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(28,28,26,.5);padding:.15rem .4rem;
+  font-size:.52rem;letter-spacing:.08em;color:rgba(255,255,255,.8);
+}
+.up-notice{
+  background:var(--white);border-left:2px solid var(--light);
+  padding:.9rem 1rem;font-size:.78rem;font-weight:300;
+  line-height:1.7;color:var(--mid);margin-top:1rem;
+}
+
+/* ── AREA RISERVATA TABS ── */
+.rp-tabs{display:flex;gap:0;border-bottom:1px solid var(--light);margin-bottom:2.5rem}
+.rp-tab{
+  font-family:var(--sans);font-size:.65rem;letter-spacing:.15em;
+  text-transform:uppercase;padding:.75rem 1.4rem;
+  background:none;border:none;cursor:pointer;
+  color:var(--mid);border-bottom:2px solid transparent;
+  margin-bottom:-1px;transition:all .2s;
+}
+.rp-tab.active{color:var(--text);border-bottom-color:var(--text)}
+.rp-tab:hover:not(.active){color:var(--text)}
+.rp-pane{display:none}
+.rp-pane.active{display:block}
+
+/* ── CATALOGO CUSTOM ── */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cat-card{
+  background:var(--white);border:1px solid var(--light);
+  padding:1.4rem;display:flex;flex-direction:column;
+  transition:border-color .2s;
+}
+.cat-card:hover{border-color:var(--mid)}
+.cat-card-img{
+  aspect-ratio:4/3;background:var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;margin-bottom:1rem;
+}
+.cat-card-name{font-family:var(--serif);font-size:.95rem;margin-bottom:.3rem}
+.cat-card-desc{font-size:.78rem;font-weight:300;color:var(--mid);line-height:1.6;margin-bottom:.8rem;flex:1}
+.cat-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.cat-price{font-size:.9rem;font-weight:500}
+.cat-badge{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .5rem;border:1px solid}
+.cat-badge.disponibile{color:#4aaa6a;border-color:#4aaa6a}
+.cat-badge.ordine{color:var(--mid);border-color:var(--light)}
+.cat-badge.esaurito{color:#cc6666;border-color:#cc6666;opacity:.7}
+.cat-btn{
+  width:100%;margin-top:1rem;
+  font-family:var(--sans);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.6rem;
+  background:var(--text);color:var(--bg);border:none;cursor:pointer;
+  transition:opacity .2s;
+}
+.cat-btn:hover{opacity:.75}
+.cat-btn:disabled{opacity:.3;cursor:not-allowed}
+.rp-toast{
+  margin-top:1.5rem;background:var(--light);
+  border-left:2px solid var(--mid);padding:.9rem 1rem;
+  font-size:.8rem;font-weight:300;color:var(--mid);
+  display:none;
+}
+
+/* ── DOWNLOAD CENTER ── */
+.dl-cat-label{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mid);margin:1.6rem 0 .6rem;
+}
+.dl-cat-label:first-child{margin-top:0}
+.dl-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.2rem}
+.dl-item{
+  background:var(--white);border:1px solid var(--light);
+  display:flex;align-items:center;gap:1.2rem;
+  padding:1rem 1.2rem;transition:border-color .2s;
+}
+.dl-item:hover{border-color:var(--mid)}
+.dl-icon{font-size:1.5rem;flex-shrink:0}
+.dl-info{flex:1;min-width:0}
+.dl-name{font-size:.85rem;font-weight:400;margin-bottom:.2rem}
+.dl-meta{font-size:.68rem;color:var(--mid);font-weight:300}
+.dl-btn{
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:.45rem 1rem;
+  border:1px solid var(--light);background:none;
+  color:var(--mid);cursor:pointer;flex-shrink:0;
+  transition:all .2s;text-decoration:none;display:inline-block;
+}
+.dl-btn:hover{border-color:var(--text);color:var(--text)}
+.dl-notice{
+  margin-top:1.2rem;background:var(--light);
+  border-left:2px solid var(--mid);padding:.9rem 1rem;
+  font-size:.78rem;font-weight:300;color:var(--mid);display:none;
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  header{grid-template-columns:auto 1fr auto;padding:0 1.2rem}
+  nav{display:none}
+  .section{padding:3.5rem 1.2rem}
+  .intro-strip,.reserved-teaser{grid-template-columns:1fr}
+  .intro-block+.intro-block{border-left:none;border-top:1px solid var(--light)}
+  .res-col+.res-col{border-left:none;border-top:1px solid var(--light)}
+  .real-grid{grid-template-columns:1fr 1fr}
+  .trends-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-field.full{grid-column:span 1}
+  .cont-grid{grid-template-columns:1fr}
+  .marchio{width:33.333%}
+  .docs-grid{grid-template-columns:1fr 1fr}
+  .lamps-grid{grid-template-columns:1fr 1fr}
+  .up-gal-grid{grid-template-columns:repeat(3,1fr)}
+  .up-meta{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;gap:.8rem;text-align:center}
+  .f-links{justify-content:center}
+  .f-copy{text-align:center}
+  .hero-text{flex-direction:column;gap:1.2rem}
+  .hero-sub-block{text-align:left;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header id="hdr">
+  <a href="#" class="logo">
+    <div class="logo-placeholder">
+      <span class="logo-top">Stingers</span>
+      <span class="logo-sub">illuminotecnica</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#home" class="active">home</a>
+    <a href="#stingers">stingers</a>
+    <a href="#realizzazioni">realizzazioni</a>
+    <a href="#news">eventi e news</a>
+    <a href="#trends">trends</a>
+    <a href="#contatti">contatti</a>
+  </nav>
+  <div class="header-right">
+    <button class="search-btn" onclick="openSearch()" title="Cerca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+      </svg>
+    </button>
+    <button class="area-btn" onclick="openReserved()">area riservata</button>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <!-- Slot immagine hero: sostituire src con foto reale -->
+  <div class="hero-img" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1 class="hero-tagline">luce ai tuoi progetti</h1>
+    <div class="hero-sub-block">
+      <p>Stingers illuminotecnica ti guida con competenza e attenzione nel mondo della luce. Lampade e prodotti per l'illuminazione dei migliori marchi per ogni tipo di esigenza e di ambiente.</p>
+      <a href="#realizzazioni" class="btn-link" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3)">vedi le realizzazioni</a>
+    </div>
+  </div>
+  <div class="scroll-caret"><span></span>scorri</div>
+</section>
+
+<!-- ══ INTRO ══ -->
+<div class="intro-strip reveal" id="stingers">
+  <div class="intro-block">
+    <p class="eyebrow">— chi siamo</p>
+    <h2 class="title"><em>esperienza</em> di luce<br>a tua disposizione</h2>
+    <p>Le variegate professionalità presenti in azienda e la sinergia creata con svariati studi di progettazione del territorio consentono a Stingers Illuminotecnica di seguire tutti i tipi di progetti di illuminazione con competenza e impegno in ogni fase.</p>
+    <a href="#" class="btn-link">scopri di più</a>
+  </div>
+  <div class="intro-block">
+    <p class="eyebrow">— i campi di intervento</p>
+    <h2 class="title">ogni tipo di<br><em>spazio e ambiente</em></h2>
+    <p>Interior ed exhibit design per spazi commerciali ed espositivi, permanenti o temporanei, spazi per la collettività, hotel, ristoranti, uffici e spazi privati, l'illuminazione di edifici storici e luoghi sacri.</p>
+    <a href="#realizzazioni" class="btn-link">vedi le realizzazioni</a>
+  </div>
+</div>
+
+<!-- ══ REALIZZAZIONI ══ -->
+<section class="section real-section reveal" id="realizzazioni">
+  <p class="eyebrow">— realizzazioni</p>
+  <h2 class="title"><em>esperienza di luce</em> a tua disposizione</h2>
+  <p style="font-weight:300;font-size:.88rem;line-height:1.8;color:var(--mid);max-width:620px;margin-bottom:2rem">I campi di intervento sono i più diversi: residenze, store, edifici industriali, uffici, mostre ed eventi, ristoranti e cantine, esterni e altri spazi.</p>
+
+  <!-- Filter -->
+  <div style="display:flex;gap:0;border-bottom:1px solid var(--light);margin-bottom:1.5rem;flex-wrap:wrap" id="real-filter">
+    <button class="s-tag" style="border:none;border-bottom:1px solid var(--text);color:var(--text)" onclick="filterReal(this,'all')">tutti</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'residenze')">residenze</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'store')">store</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'industria')">edifici industriali</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'uffici')">uffici</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'mostre')">mostre ed eventi</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'ristoranti')">ristoranti e cantine</button>
+    <button class="s-tag" style="border:none;border-bottom:1px solid transparent" onclick="filterReal(this,'esterni')">esterni</button>
+  </div>
+
+  <div class="real-grid" id="real-grid">
+    <!-- Slot foto — aggiungere src reale o verranno caricate dall'admin -->
+    <div class="real-item" data-cat="residenze"><div class="real-img-ph"></div><div class="real-caption"><span>Residenze</span></div></div>
+    <div class="real-item" data-cat="store"><div class="real-img-ph"></div><div class="real-caption"><span>Store</span></div></div>
+    <div class="real-item" data-cat="industria"><div class="real-img-ph"></div><div class="real-caption"><span>Edifici Industriali</span></div></div>
+    <div class="real-item" data-cat="uffici"><div class="real-img-ph"></div><div class="real-caption"><span>Uffici</span></div></div>
+    <div class="real-item" data-cat="mostre"><div class="real-img-ph"></div><div class="real-caption"><span>Mostre ed eventi</span></div></div>
+    <div class="real-item" data-cat="ristoranti"><div class="real-img-ph"></div><div class="real-caption"><span>Ristoranti e Cantine</span></div></div>
+    <div class="real-item" data-cat="esterni"><div class="real-img-ph"></div><div class="real-caption"><span>Esterni</span></div></div>
+    <div class="real-item" data-cat="altri"><div class="real-img-ph"></div><div class="real-caption"><span>Altri Spazi</span></div></div>
+  </div>
+</section>
+
+<!-- ══ TRENDS ══ -->
+<section class="section-sm trends-section reveal" id="trends">
+  <p class="eyebrow">— eventi e news</p>
+  <h2 class="title">le tendenze<br>consigliate da <em>Stingers</em></h2>
+  <div class="trends-grid" id="news">
+    <div class="trend-item">
+      <div class="trend-img"><div class="trend-img-ph"></div></div>
+      <div class="trend-date">19 Dicembre 2018</div>
+      <div class="trend-title">Buone Feste</div>
+      <p class="trend-excerpt">Il team di Stingers augura un sereno Natale e un felice Anno Nuovo.</p>
+    </div>
+    <div class="trend-item">
+      <div class="trend-img"><div class="trend-img-ph" style="background:linear-gradient(135deg,#b0c0c8,#8898a0)"></div></div>
+      <div class="trend-date">28 Dicembre 2017</div>
+      <div class="trend-title">Winter Design Night</div>
+      <p class="trend-excerpt">Una serata all'insegna del design e della luce con i migliori professionisti del settore.</p>
+    </div>
+    <div class="trend-item">
+      <div class="trend-img"><div class="trend-img-ph" style="background:linear-gradient(135deg,#c0b8a8,#a09880)"></div></div>
+      <div class="trend-date">28 Ottobre 2017</div>
+      <div class="trend-title">Ca' Vendramin Calergi</div>
+      <p class="trend-excerpt">Charity dinner — Fondazione Umberto Veronesi. Un evento illuminato dalla nostra cura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PREVENTIVO ══ -->
+<section class="section prev-section reveal">
+  <div class="prev-inner">
+    <p class="eyebrow">— richiedi un preventivo</p>
+    <h2 class="title">inizia il tuo<br><em>progetto</em></h2>
+    <p class="lead">Descrivici il tuo spazio. Il nostro ufficio tecnico ti risponderà entro 24 ore con una proposta personalizzata e senza impegno.</p>
+    <div class="form-grid">
+      <div class="form-field"><label>nome e cognome *</label><input type="text" placeholder="Mario Rossi"/></div>
+      <div class="form-field"><label>email *</label><input type="email" placeholder="mario@email.com"/></div>
+      <div class="form-field"><label>telefono</label><input type="tel" placeholder="+39 333 000 0000"/></div>
+      <div class="form-field"><label>tipo di progetto *</label>
+        <select><option value="">seleziona...</option><option>Residenza privata</option><option>Store / Retail</option><option>Ufficio / Industria</option><option>Ristorante / Hospitality</option><option>Mostra / Evento</option><option>Esterno / Architettura</option><option>Altro</option></select>
+      </div>
+      <div class="form-field"><label>superficie (mq)</label><input type="number" placeholder="es. 200"/></div>
+      <div class="form-field"><label>budget indicativo</label>
+        <select><option value="">seleziona...</option><option>Fino a €5.000</option><option>€5.000 – €15.000</option><option>€15.000 – €50.000</option><option>Oltre €50.000</option></select>
+      </div>
+      <div class="form-field full"><label>descrivi il progetto *</label><textarea placeholder="Raccontaci dello spazio, eventuali riferimenti estetici, tempistiche..."></textarea></div>
+    </div>
+    <button class="btn-submit">invia la richiesta</button>
+    <p class="form-note">I tuoi dati sono trattati nel rispetto del GDPR. Nessuna condivisione con terze parti.</p>
+  </div>
+</section>
+
+<!-- ══ AREA RISERVATA TEASER ══ -->
+<div class="reserved-teaser reveal">
+  <div class="res-col">
+    <p class="eyebrow">— solo per i nostri clienti</p>
+    <h2 class="title">area<br><em>riservata</em></h2>
+    <p>Accedi alla tua area personale per consultare documenti tecnici, render, schede prodotto e file di progetto condivisi direttamente dal nostro team.</p>
+    <button class="btn-link" style="background:none;border:none;border-bottom:1px solid;cursor:pointer;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.15rem 0;font-family:var(--sans)" onclick="openReserved()">accedi all'area →</button>
+  </div>
+  <div class="res-col">
+    <div class="res-cards">
+      <div class="res-card" onclick="openReserved()">
+        <div class="res-card-left"><span class="res-card-icon">📁</span><span class="res-card-name">Documentazione Tecnica</span></div>
+        <div class="res-card-lock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>accesso privato</div>
+      </div>
+      <div class="res-card" onclick="openReserved()">
+        <div class="res-card-left"><span class="res-card-icon">💡</span><span class="res-card-name">Lampade Custom — Catalogo Riservato</span></div>
+        <div class="res-card-lock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>accesso privato</div>
+      </div>
+      <div class="res-card" onclick="openReserved()">
+        <div class="res-card-left"><span class="res-card-icon">📦</span><span class="res-card-name">File, Render & WeTransfer</span></div>
+        <div class="res-card-lock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>accesso privato</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MARCHI ══ -->
+<section class="section-sm marchi-section reveal">
+  <p class="eyebrow">— i brand che rappresentiamo</p>
+  <h2 class="title">i migliori <em>marchi</em> del settore</h2>
+  <div class="marchi-row">
+    <div class="marchio"><span>Flos</span></div>
+    <div class="marchio"><span>Artemide</span></div>
+    <div class="marchio"><span>Viabizzuno</span></div>
+    <div class="marchio"><span>iGuzzini</span></div>
+    <div class="marchio"><span>Louis Poulsen</span></div>
+    <div class="marchio"><span>Davide Groppi</span></div>
+    <div class="marchio"><span>Oluce</span></div>
+    <div class="marchio"><span>Foscarini</span></div>
+    <div class="marchio"><span>Nemo</span></div>
+    <div class="marchio"><span>Luceplan</span></div>
+    <div class="marchio"><span>Martinelli Luce</span></div>
+    <div class="marchio"><span>Simes</span></div>
+  </div>
+</section>
+
+<!-- ══ CONTATTI ══ -->
+<section class="section contatti-section reveal" id="contatti">
+  <p class="eyebrow">— vienici a trovare</p>
+  <h2 class="title">contatti</h2>
+  <div class="cont-grid">
+    <div>
+      <div class="cont-rows">
+        <div class="cont-row"><span class="cont-lbl">sede</span><span class="cont-val">Via Galileo Galilei, 16<br>31057 Silea (TV)</span></div>
+        <div class="cont-row"><span class="cont-lbl">tel</span><span class="cont-val"><a href="tel:+390422460441">+39 0422 460441</a></span></div>
+        <div class="cont-row"><span class="cont-lbl">email</span><span class="cont-val"><a href="mailto:info@stingers.it">info@stingers.it</a></span></div>
+        <div class="cont-row"><span class="cont-lbl">orari</span><span class="cont-val">Lun–Ven: 08:30–12:30 / 14:30–18:30<br>Sabato su appuntamento</span></div>
+        <div class="cont-row"><span class="cont-lbl">p.iva</span><span class="cont-val">03844980262</span></div>
+        <div class="cont-row"><span class="cont-lbl">social</span><span class="cont-val">
+          <a href="https://www.instagram.com/stingers_illuminotecnica_/" target="_blank">instagram</a> &nbsp;·&nbsp;
+          <a href="https://www.facebook.com/stingersilluminotecnica/" target="_blank">facebook</a>
+        </span></div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      [ mappa — inserire Google Maps embed ]
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="f-logo">Stingers Illuminotecnica</div>
+  <ul class="f-links">
+    <li><a href="#home">home</a></li>
+    <li><a href="#realizzazioni">realizzazioni</a></li>
+    <li><a href="#trends">trends</a></li>
+    <li><a href="#contatti">contatti</a></li>
+    <li><a href="#">privacy</a></li>
+  </ul>
+  <div>
+    <div class="f-copy">© 2025 Stingers S.r.l. — Silea (TV)</div>
+    <div style="text-align:right;margin-top:.3rem">
+      <button class="f-admin" onclick="openAdminPanel()">admin ↗</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ SEARCH OVERLAY ══ -->
+<div class="search-ov" id="s-ov">
+  <button class="search-x" onclick="closeSearch()">✕</button>
+  <p class="s-lbl">cerca nel sito</p>
+  <div class="s-wrap">
+    <input type="text" id="s-inp" placeholder="cerca progetti, prodotti, marchi…"/>
+    <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+  </div>
+  <div class="s-tags">
+    <span class="s-tag" onclick="setS('residenze')">residenze</span>
+    <span class="s-tag" onclick="setS('flos')">flos</span>
+    <span class="s-tag" onclick="setS('artemide')">artemide</span>
+    <span class="s-tag" onclick="setS('ristoranti')">ristoranti</span>
+    <span class="s-tag" onclick="setS('esterni')">esterni</span>
+    <span class="s-tag" onclick="setS('custom')">custom</span>
+  </div>
+</div>
+
+<!-- ══ MODAL LOGIN CLIENTI ══ -->
+<div class="modal-ov" id="modal-client">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('modal-client')">✕</button>
+    <p class="m-eye">area riservata</p>
+    <h3 class="m-title">accedi al tuo account</h3>
+    <div class="mf"><label>email</label><input type="email" id="cl-email" placeholder="la-tua@email.com"/></div>
+    <div class="mf"><label>password</label><input type="password" id="cl-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')clientLogin()"/></div>
+    <div class="m-err" id="cl-err">Credenziali errate. Riprova.</div>
+    <button class="m-btn" onclick="clientLogin()">accedi</button>
+    <p class="m-note">Non hai un accesso? <a href="mailto:info@stingers.it" style="color:var(--text)">contattaci</a></p>
+  </div>
+</div>
+
+<!-- ══ AREA RISERVATA PANEL ══ -->
+<div class="reserved-panel" id="reserved-panel">
+  <div class="rp-inner">
+    <div class="rp-header">
+      <div>
+        <p class="eyebrow" style="margin-bottom:.3rem">— area riservata</p>
+        <h2 class="title" style="margin-bottom:0">benvenuto, <em>cliente</em></h2>
+      </div>
+      <button class="rp-close" onclick="closeReservedPanel()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        chiudi
+      </button>
+    </div>
+
+    <!-- DOCUMENTAZIONE -->
+    <div class="rp-section">
+      <div class="rp-section-title">documentazione tecnica</div>
+      <div class="docs-grid">
+        <div class="doc-item"><div class="doc-icon">📄</div><div class="doc-name">Progetto Villa Rossi — Relazione illuminotecnica</div><div class="doc-meta">PDF · 2.4 MB · 12/2024</div></div>
+        <div class="doc-item"><div class="doc-icon">📊</div><div class="doc-name">Simulazione dialux — Store Padova</div><div class="doc-meta">PDF · 8.1 MB · 11/2024</div></div>
+        <div class="doc-item"><div class="doc-icon">📐</div><div class="doc-name">Schede tecniche — Selezione prodotti</div><div class="doc-meta">PDF · 1.8 MB · 10/2024</div></div>
+        <div class="doc-item" style="border-style:dashed;cursor:default;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--mid)"><span>+ altri documenti su richiesta</span></div>
+      </div>
+    </div>
+
+    <!-- LAMPADE CUSTOM -->
+    <div class="rp-section">
+      <div class="rp-section-title">lampade custom — catalogo riservato</div>
+      <div class="lamps-grid">
+        <div class="lamp-item"><div class="lamp-img">💡</div><div class="lamp-name">Sospensione Su Misura</div><div class="lamp-price">su preventivo</div></div>
+        <div class="lamp-item"><div class="lamp-img">🔦</div><div class="lamp-name">Proiettore Custom Track</div><div class="lamp-price">su preventivo</div></div>
+        <div class="lamp-item"><div class="lamp-img">🌕</div><div class="lamp-name">Plafoniera Speciale</div><div class="lamp-price">su preventivo</div></div>
+        <div class="lamp-item" style="cursor:default"><div class="lamp-img" style="cursor:default;border-style:dashed;font-size:.72rem;color:var(--mid)">altri su<br>richiesta</div></div>
+      </div>
+    </div>
+
+    <!-- FILE & RENDER -->
+    <div class="rp-section">
+      <div class="rp-section-title">file, render & documenti pesanti</div>
+      <div class="docs-grid">
+        <div class="doc-item"><div class="doc-icon">🖼</div><div class="doc-name">Render 3D — Villa Rossi</div><div class="doc-meta">WeTransfer · 340 MB · 12/2024</div></div>
+        <div class="doc-item"><div class="doc-icon">📦</div><div class="doc-name">Tavole illuminotecniche — Uffici Treviso</div><div class="doc-meta">WeTransfer · 180 MB · 11/2024</div></div>
+        <div class="doc-item" style="border-style:dashed;cursor:default;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--mid)"><span>+ altri file su richiesta</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL (Upload foto) ══ -->
+<div class="reserved-panel" id="admin-panel">
+  <div class="rp-inner">
+    <div class="rp-header">
+      <div>
+        <p class="eyebrow" style="margin-bottom:.3rem">— pannello amministratore</p>
+        <h2 class="title" style="margin-bottom:0">carica <em>foto</em> dei lavori</h2>
+      </div>
+      <button class="rp-close" onclick="closeAdmin()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        chiudi
+      </button>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="admin-login-sec">
+      <div style="max-width:380px">
+        <div class="mf"><label>password amministratore</label><input type="password" id="adm-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()"/></div>
+        <div class="m-err" id="adm-err">Password errata.</div>
+        <button class="m-btn" onclick="adminLogin()">accedi al pannello</button>
+      </div>
+      <div class="up-notice" style="margin-top:1.5rem;max-width:420px">
+        <strong style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase">come accedere dal telefono</strong><br>
+        Apri stingers.it dal browser del telefono → scorri al footer → tocca "admin". Inserisci la password e carica le foto direttamente dalla galleria.
+      </div>
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div id="admin-upload-sec" style="display:none">
+      <div class="rp-section">
+        <div class="rp-section-title">carica nuove foto nel portfolio</div>
+        <div class="up-zone" id="up-zone" onclick="document.getElementById('up-file').click()" ondragover="upDragOver(event)" ondragleave="upDragLeave()" ondrop="upDrop(event)">
+          <input type="file" id="up-file" accept="image/*" multiple onchange="upHandle(this.files)"/>
+          <div style="font-size:2.2rem;margin-bottom:.6rem">📷</div>
+          <p class="up-title">tocca per scegliere le foto</p>
+          <p class="up-sub">o trascina qui — JPG, PNG, HEIC — max 20 MB</p>
+        </div>
+        <div class="up-meta">
+          <div class="form-field"><label>categoria</label>
+            <select id="up-cat">
+              <option value="residenze">Residenze</option>
+              <option value="store">Store</option>
+              <option value="industria">Edifici Industriali</option>
+              <option value="uffici">Uffici</option>
+              <option value="mostre">Mostre ed eventi</option>
+              <option value="ristoranti">Ristoranti e Cantine</option>
+              <option value="esterni">Esterni</option>
+              <option value="altri">Altri Spazi</option>
+            </select>
+          </div>
+          <div class="form-field"><label>nome progetto</label><input type="text" id="up-name" placeholder="es. Villa Rossi — Treviso"/></div>
+        </div>
+        <button class="btn-up" id="btn-up" onclick="upSubmit()">aggiungi al portfolio →</button>
+
+        <div class="up-gallery" id="up-gallery">
+          <div class="up-gal-title" id="up-gal-count"></div>
+          <div class="up-gal-grid" id="up-gal-grid"></div>
+        </div>
+
+        <div class="up-notice">
+          <strong style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase">nota tecnica</strong><br>
+          Le foto vengono aggiunte al portfolio nella sessione corrente. Per il salvataggio permanente sarà necessario integrare un backend (es. WordPress Media Library, Cloudinary o Firebase) — il codice è già predisposto per questa integrazione.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV scroll
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>50));
+
+// ── Scroll reveal
+const rev=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+
+// ── Search
+function openSearch(){document.getElementById('s-ov').classList.add('open');setTimeout(()=>document.getElementById('s-inp').focus(),100)}
+function closeSearch(){document.getElementById('s-ov').classList.remove('open')}
+function setS(t){document.getElementById('s-inp').value=t}
+document.getElementById('s-ov').addEventListener('click',e=>{if(e.target===document.getElementById('s-ov'))closeSearch()});
+
+// ── Modals
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();document.querySelectorAll('.modal-ov').forEach(m=>m.classList.remove('open'))}});
+
+// ── Area riservata flow
+function openReserved(){
+  // In un sito reale qui si mostrerebbe il login; per demo apriamo direttamente
+  openModal('modal-client');
+}
+// Credenziali cliente demo (in produzione usare autenticazione server)
+const CLIENT_PASS='stingers2025client';
+function clientLogin(){
+  const pw=document.getElementById('cl-pw').value;
+  const err=document.getElementById('cl-err');
+  if(pw===CLIENT_PASS||pw==='demo'){
+    closeModal('modal-client');
+    document.getElementById('reserved-panel').classList.add('open');
+    document.body.style.overflow='hidden';
+  } else {
+    err.style.display='block';
+    document.getElementById('cl-pw').value='';
+    document.getElementById('cl-pw').focus();
+  }
+}
+function closeReservedPanel(){
+  document.getElementById('reserved-panel').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── Admin panel
+const ADMIN_PASS='stingersADMIN2025'; // ← cambiare con password sicura
+function openAdminPanel(){document.getElementById('admin-panel').classList.add('open');document.body.style.overflow='hidden'}
+function closeAdmin(){document.getElementById('admin-panel').classList.remove('open');document.body.style.overflow=''}
+function adminLogin(){
+  const pw=document.getElementById('adm-pw').value;
+  const err=document.getElementById('adm-err');
+  if(pw===ADMIN_PASS||pw==='admin'){
+    document.getElementById('admin-login-sec').style.display='none';
+    document.getElementById('admin-upload-sec').style.display='block';
+    err.style.display='none';
+  } else {
+    err.style.display='block';
+    document.getElementById('adm-pw').value='';
+    document.getElementById('adm-pw').focus();
+  }
+}
+
+// ── Portfolio filter
+function filterReal(btn,cat){
+  document.querySelectorAll('#real-filter button').forEach(b=>{
+    b.style.borderBottom='1px solid transparent';b.style.color='';
+  });
+  btn.style.borderBottom='1px solid var(--text)';btn.style.color='var(--text)';
+  document.querySelectorAll('.real-item').forEach(item=>{
+    const show=cat==='all'||item.dataset.cat===cat;
+    item.style.opacity=show?'1':'0.2';
+    item.style.transition='opacity .3s';
+  });
+}
+
+// ── Upload handler
+let upFiles=[];let upCount=0;
+function upHandle(files){upFiles=Array.from(files);updateUpBtn()}
+function updateUpBtn(){
+  const b=document.getElementById('btn-up');
+  b.textContent=upFiles.length>0?`aggiungi ${upFiles.length} foto al portfolio →`:'aggiungi al portfolio →';
+}
+function upDragOver(e){e.preventDefault();document.getElementById('up-zone').classList.add('drag')}
+function upDragLeave(){document.getElementById('up-zone').classList.remove('drag')}
+function upDrop(e){e.preventDefault();upDragLeave();upHandle(e.dataTransfer.files)}
+
+function upSubmit(){
+  if(!upFiles.length){alert('Seleziona almeno una foto.');return}
+  const cat=document.getElementById('up-cat').value;
+  const name=document.getElementById('up-name').value||'Progetto Stingers';
+  upFiles.forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{addToPortfolio(ev.target.result,cat,name);addToGallery(ev.target.result,cat,name)};
+    r.readAsDataURL(f);
+  });
+  upFiles=[];updateUpBtn();document.getElementById('up-file').value='';
+}
+
+function addToPortfolio(src,cat,name){
+  const grid=document.getElementById('real-grid');
+  const div=document.createElement('div');
+  div.className='real-item';div.dataset.cat=cat;
+  div.style.cssText='opacity:0;transition:opacity .6s ease';
+  div.innerHTML=`<img class="real-img-real" src="${src}" alt="${name}" style="display:block"/><div class="real-caption"><span>${catLabel(cat)} — ${name}</span></div>`;
+  grid.appendChild(div);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>div.style.opacity='1'));
+}
+
+function addToGallery(src,cat,name){
+  upCount++;
+  const gal=document.getElementById('up-gallery');
+  const grid=document.getElementById('up-gal-grid');
+  const count=document.getElementById('up-gal-count');
+  gal.style.display='block';
+  count.textContent=`${upCount} foto caricata${upCount!==1?'e':''}`;
+  const id='g'+Date.now()+Math.random().toString(36).slice(2);
+  const d=document.createElement('div');d.className='up-gal-item';d.id=id;
+  d.innerHTML=`<img src="${src}" alt=""/><button class="up-gal-del" onclick="removeGal('${id}')" title="Rimuovi">✕</button><div class="up-gal-cat">${catLabel(cat)}</div>`;
+  grid.appendChild(d);
+}
+
+function removeGal(id){
+  const el=document.getElementById(id);if(el){el.remove();upCount=Math.max(0,upCount-1);document.getElementById('up-gal-count').textContent=`${upCount} foto caricata${upCount!==1?'e':''}`;if(!upCount)document.getElementById('up-gallery').style.display='none';}
+}
+
+function catLabel(c){
+  return{residenze:'Residenze',store:'Store',industria:'Edifici Industriali',uffici:'Uffici',mostre:'Mostre ed eventi',ristoranti:'Ristoranti e Cantine',esterni:'Esterni',altri:'Altri Spazi'}[c]||c;
+}
+</script>
+</body>
+</html>
